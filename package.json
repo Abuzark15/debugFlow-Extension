@@ -1,0 +1,113 @@
+{
+  "name": "debugflow",
+  "displayName": "DebugFlow",
+  "description": "AI-powered debugging assistant for VS Code (MVP) powered by a local FastAPI backend.",
+  "version": "0.0.1",
+  "publisher": "debugflow",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.93.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:debugflow.openAssistant",
+    "onCommand:debugflow.startBackend",
+    "onCommand:debugflow.debugLastTerminalError",
+    "onCommand:debugflow.clearTerminalError"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "debugflow.openAssistant",
+        "title": "DebugFlow: Open Assistant"
+      },
+      {
+        "command": "debugflow.startBackend",
+        "title": "DebugFlow: Start Backend (Terminal)"
+      },
+      {
+        "command": "debugflow.debugLastTerminalError",
+        "title": "DebugFlow: Debug Last Terminal Error",
+        "icon": "$(bug)"
+      },
+      {
+        "command": "debugflow.clearTerminalError",
+        "title": "DebugFlow: Clear Terminal Error",
+        "icon": "$(trash)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "debugflow.debugLastTerminalError",
+          "when": "view == terminal && debugflow.hasTerminalError",
+          "group": "navigation"
+        },
+        {
+          "command": "debugflow.clearTerminalError",
+          "when": "view == terminal && debugflow.hasTerminalError",
+          "group": "navigation"
+        }
+      ],
+      "terminal/title/context": [
+        {
+          "command": "debugflow.debugLastTerminalError",
+          "when": "debugflow.hasTerminalError"
+        },
+        {
+          "command": "debugflow.clearTerminalError",
+          "when": "debugflow.hasTerminalError"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "DebugFlow",
+      "properties": {
+        "debugflow.apiBaseUrl": {
+          "type": "string",
+          "default": "https://debugflow.onrender.com",
+          "description": "Base URL for the DebugFlow backend (FastAPI)."
+        },
+        "debugflow.requestTimeoutMs": {
+          "type": "number",
+          "default": 25000,
+          "minimum": 1000,
+          "description": "HTTP request timeout (ms) for the backend analyze call."
+        },
+        "debugflow.defaultFramework": {
+          "type": "string",
+          "default": "",
+          "description": "Optional default framework label (e.g., react, fastapi, django)."
+        },
+        "debugflow.terminalCaptureMaxChars": {
+          "type": "number",
+          "default": 60000,
+          "minimum": 5000,
+          "description": "Maximum number of characters to keep from the last terminal command output."
+        },
+        "debugflow.projectContextMaxChars": {
+          "type": "number",
+          "default": 15000,
+          "minimum": 1000,
+          "description": "Maximum number of characters of workspace context to include with terminal error analysis."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "tsc -p ./",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "echo \"(optional) add eslint later\"",
+    "package": "echo \"(optional) install vsce to package\""
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.110.0",
+    "typescript": "^5.6.3"
+  }
+}

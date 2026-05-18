@@ -1,0 +1,13 @@
+**/.vscode/**
+**/.github/**
+**/.git/**
+**/src/**
+**/*.ts
+**/*.map
+**/node_modules/**
+!.vscodeignore
+!package.json
+!package-lock.json
+!README.md
+!LICENSE*
+!out/**
